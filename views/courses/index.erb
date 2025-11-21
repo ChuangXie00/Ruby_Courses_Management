@@ -1,0 +1,85 @@
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div class="me-3 flex-grow-1">
+    <h1 class="h3 mb-2">Courses</h1>
+    <form class="mb-0" action="/courses" method="GET">
+      <div class="input-group input-group-sm" style="max-width: 320px;">
+        <input
+          type="text"
+          class="form-control"
+          name="q"
+          placeholder="Search by title..."
+          value="<%= @query %>"
+        >
+        <button class="btn btn-outline-secondary" type="submit">
+          Search
+        </button>
+      </div>
+    </form>
+  </div>
+  <% if logged_in? %>
+    <a href="/courses/new" class="btn btn-primary align-self-start">
+      New Course
+    </a>
+  <% end %>
+</div>
+
+
+<table class="table table-striped table-hover align-middle">
+  <thead class="table-light">
+    <tr>
+      <th>Code</th>
+      <th>Title</th>
+      <th>Teacher</th>
+      <th>Credit</th>
+      <th style="width: 220px;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @courses.each do |course| %>
+      <tr>
+        <td><%= course.code %></td>
+        <td><%= course.title %></td>
+        <td><%= course.teacher %></td>
+        <td><%= course.credit %></td>
+        <td>
+          <a href="/courses/<%= course.id %>" class="btn btn-sm btn-outline-secondary me-1">Show</a>
+          <% if logged_in? %>
+            <a href="/courses/<%= course.id %>/edit" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+
+            <form action="/courses/<%= course.id %>/delete" method="POST" class="d-inline"
+                onsubmit="return confirm('Are you sure you want to delete this course?');">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          <% end %>
+          
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+
+<script>
+  // debounce function
+  function debounce(fn, delay) {
+    let timer = null;
+    return function (...args) {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), delay);
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const input = document.querySelector('input[name="q"]');
+    if (!input) return;
+
+    const doSearch = debounce(function () {
+      const query = input.value.trim();
+
+      const url = "/courses" + (query ? ("?q=" + encodeURIComponent(query)) : "");
+      window.location.href = url;
+    }, 1000);
+
+    input.addEventListener("input", doSearch);
+  });
+</script>

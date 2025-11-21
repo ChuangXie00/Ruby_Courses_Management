@@ -1,0 +1,16 @@
+body {
+  padding-bottom: 40px;
+}
+
+.card {
+  border-radius: 0.75rem;
+}
+
+.table > :not(caption) > * > * {
+  vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f9f9f9;
+  cursor: pointer;
+}

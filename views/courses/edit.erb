@@ -1,0 +1,95 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-xl-7">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="h3 mb-1">Edit Course</h1>
+        <p class="text-muted mb-0">
+          ID: <code><%= @course.id %></code>
+        </p>
+      </div>
+
+      <a href="/courses" class="btn btn-outline-secondary">
+        Back to Courses
+      </a>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form action="/courses/<%= @course.id %>" method="POST">
+
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <label for="code" class="form-label">Course Code</label>
+              <input
+                type="text"
+                class="form-control"
+                id="code"
+                name="code"
+                value="<%= @code || @course.code %>"
+                placeholder="e.g. CSEN 101"
+            >
+            </div>
+            <div class="col-md-8">
+              <label for="title" class="form-label">Title</label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                name="title"
+                value="<%= @title || @course.title %>"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-8">
+              <label for="teacher" class="form-label">Teacher</label>
+              <input
+                type="text"
+                class="form-control"
+                id="teacher"
+                name="teacher"
+                value="<%= @teacher || @course.teacher %>"
+              >
+            </div>
+            <div class="col-md-4">
+              <label for="credit" class="form-label">Credit</label>
+              <input
+                type="number"
+                class="form-control"
+                id="credit"
+                name="credit"
+                min="1"
+                value="<%= @credit || @course.credit %>"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea
+              class="form-control"
+              id="description"
+              name="description"
+              rows="4"
+            ><%= @description || @course.description %></textarea>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <a href="/courses" class="btn btn-outline-secondary">
+              Cancel
+            </a>
+            <button type="submit" class="btn btn-primary">
+              Save Changes
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
